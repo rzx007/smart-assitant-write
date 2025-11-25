@@ -10,5 +10,7 @@ import './styles/main.css'
 const app = createApp(App)
 app.use(createHead()).use(pinia).use(router).use(VueQueryPlugin)
 // install all modules under `modules/`
-Object.values(import.meta.glob<UserModule>('./modules/*.ts', { eager: true })).forEach(i => i.install?.({ app, router }))
+Object.values(import.meta.glob<{ install: UserModule }>('./modules/*.ts', { eager: true })).forEach((module) => {
+  module.install?.({ app, router })
+})
 app.mount('#app')
